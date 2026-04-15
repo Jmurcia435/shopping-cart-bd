@@ -1,1 +1,16 @@
-databaseChangeLog: []
+databaseChangeLog:
+  - changeSet:
+      id: 001-seed-catalog
+      author: copilot
+      labels: "BD-01-dev,dml,seed,catalog"
+      comment: Seed the initial shopping catalog with categories, products, and inventory.
+      changes:
+        - sqlFile:
+            path: 001_seed_catalog.sql
+            relativeToChangelogFile: true
+            stripComments: false
+      rollback:
+        - sqlFile:
+            path: ../../05_rollbacks/02_dml/00_inserts/001_seed_catalog.rollback.sql
+            relativeToChangelogFile: true
+            stripComments: false
